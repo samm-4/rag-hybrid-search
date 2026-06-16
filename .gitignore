@@ -1,0 +1,19 @@
+# Environments
+.env
+*.env
+groq_api.txt
+cmd2.txt
+
+# Python cache and temporary files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environment
+env/
+venv/
+.venv/
+ENV/
+
+# Qdrant local database
+qdrant_local_db/

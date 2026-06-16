@@ -1,0 +1,12 @@
+
+fastapi
+uvicorn
+pydantic
+qdrant-client
+sentence-transformers
+rank-bm25
+langchain-text-splitters
+pypdf
+python-multipart
+python-dotenv
+groq
