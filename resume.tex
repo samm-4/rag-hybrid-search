@@ -90,17 +90,17 @@ Bachelor of Engineering (B.E.), Computer Science \hfill 2023 -- 2027 \\
 % ── Projects ─────────────────────────────────────────────────────────────────
 \section{Projects}
 
-\textbf{Custom Hybrid RAG Engine} \hfill \textit{Python, Qdrant, Sentence-Transformers, FastAPI}
+\href{https://github.com/samm-4/rag-hybrid-search}{\textbf{Custom Hybrid RAG Engine}} \hfill \textit{Python, Qdrant, FastAPI, Sentence-Transformers, Groq, LangChain} \\
 \begin{itemize}
-  \item Built a hybrid search system combining vector search (Qdrant) and keyword search (BM25) to handle semantic and exact-match queries.
-  \item Implemented Reciprocal Rank Fusion (RRF) to combine search rankings, and integrated a local Cross-Encoder model to rerank the top candidates for better accuracy.
-  \item Used deterministic UUID generation (uuid5) to prevent duplicate document vectors during ingestion.
-  \item Developed a FastAPI backend that extracts relevant source pages to generate grounded answers with page-level citations.
+  \item Built a hybrid search system combining dense vector search (Qdrant) and keyword search (BM25).
+  \item Implemented Reciprocal Rank Fusion (RRF) and Cross-Encoder reranking to improve retrieval accuracy.
+  \item Prevented duplicate document vectors during ingestion using deterministic UUIDs (\texttt{uuid5}).
+  \item Developed a FastAPI backend using Groq LLM to generate grounded answers with page-level citations.
 \end{itemize}
 
 \vspace{8pt}
 
-\textbf{AvatarLab --- AI Video Generation Platform} \hfill \textit{Flask, React.js, PostgreSQL, OpenVoice, Wav2Lip}
+\href{https://github.com/samm-4/AvatarLab}{\textbf{AvatarLab --- AI Video Generation Platform}} \hfill \textit{Flask, React.js, PostgreSQL, OpenVoice, Wav2Lip} \\
 \begin{itemize}
   \item Developed a full-stack web application to generate realistic lip-synced avatar videos from text inputs.
   \item Integrated OpenVoice (voice cloning and TTS) and Wav2Lip (lip-syncing) models inside a sequential Python inference pipeline.
@@ -110,7 +110,7 @@ Bachelor of Engineering (B.E.), Computer Science \hfill 2023 -- 2027 \\
 
 \vspace{8pt}
 
-\textbf{ResearchMind --- Multi-Agent Research System} \hfill \textit{Python, LangGraph, Gemini/Groq, FastAPI}
+\href{https://github.com/samm-4/ResearchMind}{\textbf{ResearchMind --- Multi-Agent Research System}} \hfill \textit{Python, LangGraph, Gemini/Groq, FastAPI} \\
 \begin{itemize}
   \item Built a stateful multi-agent system using LangGraph to automate deep web research using a cyclic graph workflow.
   \item Orchestrated 4 specialized agents (Planner, Researcher, Arbitrator, Synthesizer) that dynamically split queries, execute web searches (Tavily API), and check information quality, looping back if findings are incomplete.
