@@ -62,19 +62,29 @@ graph TD
    ```bash
    python -m venv env
    source env/bin/activate  # On Windows: env\Scripts\activate
-   pip install -r requirements.txt
+   pip install -r backend/requirements.txt
    ```
 
 3. **Configure Environment Variables:**
-   Create a `.env` file in the root directory:
+   Create a `.env` file in the `backend/` directory:
    ```env
    GROQ_API_KEY=your-groq-api-key-here
    ```
 
-4. **Start the FastAPI server:**
+4. **Start the FastAPI backend server:**
    ```bash
+   cd backend
    uvicorn main:app --reload
    ```
+
+5. **Open the Frontend Web UI:**
+   Simply double-click `frontend/index.html` to open the clean academic chat interface directly in your browser (no server needed since it calls the API using CORS).
+
+   Alternatively, you can serve the frontend on a local port:
+   ```bash
+   python -m http.server 3000 -d frontend
+   ```
+   Then navigate to `http://localhost:3000`.
 
 ---
 
