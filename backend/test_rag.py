@@ -5,11 +5,11 @@ A simple script to run the RAG pipeline directly without starting the FastAPI se
 This is perfect for testing, debugging, and understanding the codebase flow.
 """
 from pathlib import Path
-from main import RAGEngine
+from main import engine
 
 def main():
-    # 1. Initialize the RAG Engine
-    engine = RAGEngine()
+    # 1. Reuse the RAG Engine initialized during import to avoid duplicate Qdrant lock
+    # (main.py creates a global 'engine' instance at import time)
 
     # 2. Define the document to ingest
     pdf_path = Path("docs/JWT.pdf")
