@@ -250,3 +250,8 @@ def ask(req: AskRequest):
         raise HTTPException(400, str(e))
     except Exception as e:
         raise HTTPException(500, f"RAG error: {e}")
+
+
+# Mount the frontend directory to serve static assets and index.html at root "/"
+from fastapi.staticfiles import StaticFiles
+app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
