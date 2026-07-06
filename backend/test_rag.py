@@ -31,22 +31,26 @@ def main():
     
     print("\n[A] Dense Search Results (top 5):")
     for cid, score in retrieval_debug["dense"][:5]:
-        text_snippet = engine.lexical.chunk_store[cid].text[:80].replace('\n', ' ')
+        chunk = engine.lexical.chunk_store.get(cid)
+        text_snippet = chunk.text[:80].replace('\n', ' ') if chunk else "[Not in lexical store]"
         print(f"  - ID: {cid} | Score: {score:.4f} | Snippet: {text_snippet}...")
 
     print("\n[B] Lexical Search (BM25) Results (top 5):")
     for cid, score in retrieval_debug["lexical"][:5]:
-        text_snippet = engine.lexical.chunk_store[cid].text[:80].replace('\n', ' ')
+        chunk = engine.lexical.chunk_store.get(cid)
+        text_snippet = chunk.text[:80].replace('\n', ' ') if chunk else "[Not in lexical store]"
         print(f"  - ID: {cid} | Score: {score:.4f} | Snippet: {text_snippet}...")
 
     print("\n[C] Fused Results (Reciprocal Rank Fusion) (top 5):")
     for cid, score in retrieval_debug["fused"][:5]:
-        text_snippet = engine.lexical.chunk_store[cid].text[:80].replace('\n', ' ')
+        chunk = engine.lexical.chunk_store.get(cid)
+        text_snippet = chunk.text[:80].replace('\n', ' ') if chunk else "[Not in lexical store]"
         print(f"  - ID: {cid} | Score: {score:.4f} | Snippet: {text_snippet}...")
 
     print("\n[D] Reranked Results (Cross-Encoder) (top 5):")
     for cid, score in retrieval_debug["reranked"][:5]:
-        text_snippet = engine.lexical.chunk_store[cid].text[:80].replace('\n', ' ')
+        chunk = engine.lexical.chunk_store.get(cid)
+        text_snippet = chunk.text[:80].replace('\n', ' ') if chunk else "[Not in lexical store]"
         print(f"  - ID: {cid} | Score: {score:.4f} | Snippet: {text_snippet}...")
 
     # 4. Generate the grounded answer
