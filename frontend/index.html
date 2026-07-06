@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Engine — Hybrid Retrieval & Synthesis</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300..500;1,300..500&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- SIDEBAR: Ingestion & Status -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-mark">RAG</div>
+                    <div class="logo-text">
+                        <span class="logo-title">RAGEngine</span>
+                        <span class="logo-subtitle">Hybrid Search v1.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Ingest Section -->
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Document Ingestion</h3>
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.rst" style="display: none;">
+                    <div class="upload-zone-content">
+                        <i class="fa-solid fa-file-pdf upload-icon"></i>
+                        <p class="upload-text">Drag & drop files here<br>or <span class="browse-link">browse</span></p>
+                        <span class="upload-limits">Supports PDF, TXT, MD, RST</span>
+                    </div>
+                </div>
+                <!-- Upload Progress list -->
+                <div class="upload-progress-list" id="upload-progress-list"></div>
+            </div>
+
+            <!-- Ingested Documents List -->
+            <div class="sidebar-section documents-section">
+                <h3><i class="fa-solid fa-folder-open"></i> Indexed Documents</h3>
+                <div class="document-list" id="document-list">
+                    <div class="doc-item empty">No documents indexed yet.</div>
+                </div>
+            </div>
+            
+            <!-- Connection Status -->
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot offline" id="status-dot"></span>
+                    <span class="status-text" id="status-text">Connecting to backend...</span>
+                </div>
+                <div class="status-stats" id="status-stats">
+                    0 chunks indexed
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+            
+            <!-- WELCOME/HERO STATE -->
+            <div class="workspace-hero" id="workspace-hero">
+                <div class="hero-eyebrow">Production RAG Pipeline</div>
+                <h1 class="hero-headline">Query the context,<br><em>retrieve the ground truth.</em></h1>
+                <p class="hero-tagline">
+                    An advanced retrieval-augmented generation engine utilizing dense semantic vector search, 
+                    lexical BM25 keyword matching, and cross-encoder reranking to answer questions with full citation lineage.
+                </p>
+
+                <!-- Shortcut suggestions -->
+                <div class="suggestions-grid">
+                    <button class="suggestion-card" data-query="How does JSON Web Token signature work?">
+                        <span class="suggestion-title">JWT Signature Verification</span>
+                        <span class="suggestion-desc">Ask how tokens are digitally signed and verified.</span>
+                    </button>
+                    <button class="suggestion-card" data-query="What is the role of Reciprocal Rank Fusion (RRF) in hybrid retrieval?">
+                        <span class="suggestion-title">RRF Fusion Algorithm</span>
+                        <span class="suggestion-desc">Ask about combining semantic vector and BM25 lexical scores.</span>
+                    </button>
+                    <button class="suggestion-card" data-query="Why do we use Cross-Encoder reranking?">
+                        <span class="suggestion-title">Cross-Encoder Reranking</span>
+                        <span class="suggestion-desc">Ask how rerankers evaluate the specific question-context pairs.</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHAT VIEWPORT -->
+            <div class="chat-viewport hidden" id="chat-viewport">
+                <div class="chat-history" id="chat-history"></div>
+            </div>
+
+            <!-- INPUT BLOCK -->
+            <div class="input-panel">
+                <div class="input-container">
+                    <form id="query-form" class="query-form">
+                        <textarea 
+                            id="query-input" 
+                            rows="1" 
+                            placeholder="Ask a question against your indexed documents..."
+                            required
+                        ></textarea>
+                        <div class="query-controls">
+                            <label class="checkbox-label" title="Show vector, BM25, and reranker scoring traces">
+                                <input type="checkbox" id="debug-toggle">
+                                <span class="checkbox-text"><i class="fa-solid fa-bug"></i> Trace Logs</span>
+                            </label>
+                            <button type="submit" class="btn-send" id="btn-submit" title="Send question">
+                                <i class="fa-solid fa-arrow-right-long"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- CITATION MODAL / POPUP OVERLAY -->
+    <div class="citation-overlay hidden" id="citation-overlay">
+        <div class="citation-card">
+            <div class="citation-card-header">
+                <div class="citation-title-info">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <span id="citation-source-label">Source Document</span>
+                </div>
+                <button class="btn-close-overlay" id="btn-close-overlay"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="citation-card-body">
+                <blockquote id="citation-snippet-text">Retrieved passage snippet goes here...</blockquote>
+            </div>
+            <div class="citation-card-footer">
+                <span id="citation-page-number">Page 0</span>
+                <span id="citation-id-tag">chunk_abc123</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP JAVASCRIPT -->
+    <script src="app.js"></script>
+</body>
+</html>
