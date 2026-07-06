@@ -32,12 +32,25 @@ sys.path.append(BACKEND_DIR)
 
 
 def open_browser():
-    """Wait for the server to spin up, then open the frontend file in the browser."""
-    time.sleep(1.5)
+    """Poll the backend health endpoint until it is ready, then open the browser."""
+    import urllib.request
+    api_url = "http://127.0.0.1:8000/health"
+    print("[Browser] Waiting for RAG Engine backend server to initialize...")
+    
+    # Poll for up to 30 seconds
+    start_time = time.time()
+    while time.time() - start_time < 30:
+        try:
+            with urllib.request.urlopen(api_url, timeout=1) as response:
+                if response.status == 200:
+                    break
+        except Exception:
+            pass
+        time.sleep(0.5)
+        
     frontend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "frontend", "index.html"))
     url = "file://" + frontend_path.replace("\\", "/")
-    print(f"\n[Browser] Opening frontend interface in your default browser...")
-    print(f"URL: {url}")
+    print(f"\n[Browser] RAG Engine is ready! Opening frontend interface...")
     webbrowser.open(url)
 
 
