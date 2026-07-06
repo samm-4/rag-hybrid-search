@@ -32,10 +32,12 @@ sys.path.append(BACKEND_DIR)
 
 
 def open_browser():
-    """Wait for the server to spin up, then open the web browser."""
+    """Wait for the server to spin up, then open the frontend file in the browser."""
     time.sleep(1.5)
-    url = "http://127.0.0.1:8000"
-    print(f"\n[Browser] Opening {url} in your default browser...")
+    frontend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "frontend", "index.html"))
+    url = "file://" + frontend_path.replace("\\", "/")
+    print(f"\n[Browser] Opening frontend interface in your default browser...")
+    print(f"URL: {url}")
     webbrowser.open(url)
 
 
