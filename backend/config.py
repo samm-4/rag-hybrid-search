@@ -34,4 +34,5 @@ MAX_CONTEXT_CHUNKS  = 8    # hard cap — prevents token overflow in LLM
 
 # ── Qdrant ────────────────────────────────────────────────────────────────────
 COLLECTION_NAME = "rag_chunks"
-QDRANT_PATH     = "./qdrant_local_db"   # local file-based storage (no server needed)
+CONFIG_DIR      = os.path.dirname(os.path.abspath(__file__))
+QDRANT_PATH     = os.path.join(CONFIG_DIR, "qdrant_local_db")   # local file-based storage (no server needed)

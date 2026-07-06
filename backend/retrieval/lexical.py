@@ -45,8 +45,14 @@ def simple_tokenize(text: str) -> List[str]:
 
 
 class LexicalRetriever:
-    def __init__(self, persist_path: str = "bm25_store.pkl"):
-        self.persist_path = persist_path
+    def __init__(self, persist_path: Optional[str] = None):
+        if persist_path is None:
+            import os
+            # Get the backend directory (parent of retrieval/)
+            backend_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            self.persist_path = os.path.join(backend_dir, "bm25_store.pkl")
+        else:
+            self.persist_path = persist_path
         self.chunk_store  : Dict[str, ChunkRecord] = {}
         self.corpus_ids   : List[str]              = []
         self.corpus_tokens: List[List[str]]        = []

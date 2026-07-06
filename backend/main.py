@@ -253,5 +253,10 @@ def ask(req: AskRequest):
 
 
 # Mount the frontend directory to serve static assets and index.html at root "/"
+import os
 from fastapi.staticfiles import StaticFiles
-app.mount("/", StaticFiles(directory="../frontend", html=True), name="frontend")
+
+BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.abspath(os.path.join(BACKEND_DIR, "..", "frontend"))
+
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
