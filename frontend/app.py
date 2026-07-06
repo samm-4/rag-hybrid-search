@@ -9,8 +9,9 @@ for stream in (sys.stdout, sys.stderr):
         except Exception:
             pass
 
-# Add the parent directory (root of the workspace) to the Python path
+# Add both root workspace and backend folder to python path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
