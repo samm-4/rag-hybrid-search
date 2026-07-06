@@ -6,7 +6,9 @@
  * citations visualization, and retrieval trace debugging.
  */
 
-const BACKEND_URL = 'http://localhost:8000';
+const BACKEND_URL = window.location.origin && window.location.origin !== 'null' && !window.location.origin.startsWith('file:') 
+    ? window.location.origin 
+    : 'http://localhost:8000';
 let isBackendOnline = false;
 let indexedDocuments = [];
 let citationsCache = {}; // Map of msgId -> citations array
