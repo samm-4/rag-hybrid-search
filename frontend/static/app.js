@@ -28,6 +28,7 @@ const queryForm = document.getElementById('query-form');
 const queryInput = document.getElementById('query-input');
 const debugToggle = document.getElementById('debug-toggle');
 const btnSubmit = document.getElementById('btn-submit');
+const btnSyncDocs = document.getElementById('btn-sync-docs');
 
 // Citation Overlay DOM
 const citationOverlay = document.getElementById('citation-overlay');
@@ -157,6 +158,60 @@ fileInput.addEventListener('change', () => {
     }
 });
 
+// Sync local backend/docs/ folder files
+btnSyncDocs.addEventListener('click', async () => {
+    if (!isBackendOnline) return;
+    
+    const syncId = 'sync_' + Math.random().toString(36).substr(2, 9);
+    const item = document.createElement('div');
+    item.className = 'progress-item';
+    item.id = syncId;
+    item.innerHTML = `
+        <div class="progress-info">
+            <i class="fa-solid fa-circle-notch fa-spin progress-spinner"></i>
+            <span>Scanning backend/docs/...</span>
+        </div>
+    `;
+    uploadProgressList.appendChild(item);
+    btnSyncDocs.disabled = true;
+
+    try {
+        const response = await fetch(`${BACKEND_URL}/api/scan-docs`, {
+            method: 'POST'
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            const count = data.ingested_docs ? data.ingested_docs.length : 0;
+            
+            item.innerHTML = `
+                <div class="progress-info" style="color: var(--success)">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Synced! ${count} files ready.</span>
+                </div>
+            `;
+            setTimeout(() => item.remove(), 4000);
+            
+            checkBackendHealth();
+            fetchDocuments();
+        } else {
+            const errText = await response.text();
+            throw new Error(errText || 'Sync failed');
+        }
+    } catch (error) {
+        console.error('Sync error:', error);
+        item.innerHTML = `
+            <div class="progress-info" style="color: var(--danger)">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <span>Sync failed: ${error.message}</span>
+            </div>
+        `;
+        setTimeout(() => item.remove(), 5000);
+    } finally {
+        btnSyncDocs.disabled = false;
+    }
+});
+
 async function uploadFiles(files) {
     if (!isBackendOnline) return;
     
@@ -226,7 +281,7 @@ async function uploadFiles(files) {
    CHAT WORKSPACE & QUERY SUBMISSION
    ========================================================================== */
 // Suggestion chip triggers
-document.querySelectorAll('.suggestion-card').forEach(card => {
+document.querySelectorAll('.suggestion-chip').forEach(card => {
     card.addEventListener('click', () => {
         const query = card.getAttribute('data-query');
         queryInput.value = query;

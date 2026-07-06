@@ -207,6 +207,29 @@ def get_documents():
         raise HTTPException(500, f"Error listing documents: {e}")
 
 
+@app.post("/api/scan-docs")
+def scan_local_docs():
+    """
+    Scan the backend/docs/ folder for documents and ingest them.
+    This allows users to drop PDFs directly into the folder via file explorer/VS Code.
+    """
+    try:
+        docs_dir = Path(__file__).parent / "docs"
+        if not docs_dir.exists():
+            docs_dir.mkdir(parents=True, exist_ok=True)
+            
+        allowed = {".pdf", ".txt", ".md", ".rst"}
+        paths = [p for p in docs_dir.iterdir() if p.suffix.lower() in allowed]
+        
+        if not paths:
+            return {"message": "No files found in backend/docs/.", "ingested_docs": [], "total_chunks": 0}
+            
+        result = engine.ingest_paths(paths)
+        return result
+    except Exception as e:
+        raise HTTPException(500, f"Error scanning local docs: {e}")
+
+
 @app.post("/ingest")
 async def ingest(files: List[UploadFile] = File(...)):
     """

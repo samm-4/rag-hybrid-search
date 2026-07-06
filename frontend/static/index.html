@@ -32,15 +32,23 @@
             
             <!-- Ingest Section -->
             <div class="sidebar-section">
-                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Document Ingestion</h3>
-                <div class="upload-zone" id="upload-zone">
+                <h3><i class="fa-solid fa-cloud-arrow-up"></i> Ingestion Control</h3>
+                
+                <!-- Upload Zone -->
+                <div class="upload-zone" id="upload-zone" title="Upload files from your computer">
                     <input type="file" id="file-input" multiple accept=".pdf,.txt,.md,.rst" style="display: none;">
                     <div class="upload-zone-content">
                         <i class="fa-solid fa-file-pdf upload-icon"></i>
-                        <p class="upload-text">Drag & drop files here<br>or <span class="browse-link">browse</span></p>
-                        <span class="upload-limits">Supports PDF, TXT, MD, RST</span>
+                        <p class="upload-text">Upload documents</p>
+                        <span class="upload-limits">PDF, TXT, MD, RST</span>
                     </div>
                 </div>
+
+                <!-- Sync local backend/docs/ folder -->
+                <button class="btn-sync-docs" id="btn-sync-docs" title="Scan and index PDFs in your backend/docs/ folder">
+                    <i class="fa-solid fa-rotate"></i> Sync backend/docs/
+                </button>
+
                 <!-- Upload Progress list -->
                 <div class="upload-progress-list" id="upload-progress-list"></div>
             </div>
@@ -70,27 +78,27 @@
             
             <!-- WELCOME/HERO STATE -->
             <div class="workspace-hero" id="workspace-hero">
-                <div class="hero-eyebrow">Production RAG Pipeline</div>
-                <h1 class="hero-headline">Query the context,<br><em>retrieve the ground truth.</em></h1>
+                <div class="hero-eyebrow">Hybrid RAG System</div>
+                <h1 class="hero-headline">Document Chat<br><em>Workspace.</em></h1>
                 <p class="hero-tagline">
-                    An advanced retrieval-augmented generation engine utilizing dense semantic vector search, 
-                    lexical BM25 keyword matching, and cross-encoder reranking to answer questions with full citation lineage.
+                    Ask questions grounded in your documents. The engine performs semantic vector retrieval, 
+                    keyword BM25 retrieval, merges them with RRF, reranks them using a Cross-Encoder, and generates cited responses.
                 </p>
 
                 <!-- Shortcut suggestions -->
-                <div class="suggestions-grid">
-                    <button class="suggestion-card" data-query="How does JSON Web Token signature work?">
-                        <span class="suggestion-title">JWT Signature Verification</span>
-                        <span class="suggestion-desc">Ask how tokens are digitally signed and verified.</span>
-                    </button>
-                    <button class="suggestion-card" data-query="What is the role of Reciprocal Rank Fusion (RRF) in hybrid retrieval?">
-                        <span class="suggestion-title">RRF Fusion Algorithm</span>
-                        <span class="suggestion-desc">Ask about combining semantic vector and BM25 lexical scores.</span>
-                    </button>
-                    <button class="suggestion-card" data-query="Why do we use Cross-Encoder reranking?">
-                        <span class="suggestion-title">Cross-Encoder Reranking</span>
-                        <span class="suggestion-desc">Ask how rerankers evaluate the specific question-context pairs.</span>
-                    </button>
+                <div class="suggestions-container">
+                    <span class="suggestions-label">Try general prompts:</span>
+                    <div class="suggestions-grid">
+                        <button class="suggestion-chip" data-query="Summarize the core topics and key findings of the uploaded document.">
+                            <i class="fa-regular fa-lightbulb"></i> Summarize document
+                        </button>
+                        <button class="suggestion-chip" data-query="What are the main concepts or definitions explained in this file?">
+                            <i class="fa-regular fa-lightbulb"></i> Identify core concepts
+                        </button>
+                        <button class="suggestion-chip" data-query="Extract any notable statistics, data points, or dates mentioned in the text.">
+                            <i class="fa-regular fa-lightbulb"></i> Extract data points
+                        </button>
+                    </div>
                 </div>
             </div>
 

@@ -415,47 +415,80 @@ body {
     margin-bottom: 2.5rem;
 }
 
-/* Suggestions cards grid */
-.suggestions-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+/* Suggestions Section */
+.suggestions-container {
+    margin-top: 1.5rem;
 }
 
-.suggestion-card {
+.suggestions-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: block;
+    margin-bottom: 0.6rem;
+}
+
+.suggestions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.suggestion-chip {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
-    padding: 1.25rem;
-    border-radius: var(--border-radius);
-    text-align: left;
+    color: var(--text-secondary);
+    padding: 0.45rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: var(--transition-smooth);
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
 }
 
-.suggestion-card:hover {
+.suggestion-chip:hover {
     border-color: var(--primary);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
 }
 
-.suggestion-title {
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text-primary);
+.suggestion-chip i {
+    font-size: 0.7rem;
+    color: var(--accent);
 }
 
-.suggestion-desc {
+/* Local docs sync button styling */
+.btn-sync-docs {
+    margin-top: 0.75rem;
+    padding: 0.55rem 1rem;
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: var(--border-radius);
+    font-size: 0.78rem;
+    font-weight: 550;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-sync-docs:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-sync-docs i {
     font-size: 0.75rem;
-    color: var(--text-muted);
-    line-height: 1.3;
-}
-
-/* Full suggestion on third grid space span */
-.suggestion-card:nth-child(3) {
-    grid-column: span 2;
 }
 
 /* ==========================================================================
