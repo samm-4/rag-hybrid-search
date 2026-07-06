@@ -375,7 +375,6 @@ body {
 .main-content.welcome-mode {
     justify-content: center;
     align-items: center;
-    gap: 0.5rem;
 }
 
 /* Welcome/Hero screen */
@@ -394,15 +393,12 @@ body {
 .main-content.welcome-mode .workspace-hero {
     flex: none;
     margin: 0;
-    padding: 2rem 2rem 0;
-    width: 100%;
-}
-
-.main-content.welcome-mode .input-panel {
+    padding: 2rem;
     width: 100%;
     max-width: 680px;
-    padding: 0 2rem 2rem;
-    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .hero-eyebrow {

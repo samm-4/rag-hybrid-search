@@ -93,6 +93,29 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- Centered Input Form (Welcome State) -->
+                <div class="central-input-wrapper" style="width: 100%; max-width: 680px; margin: 1.5rem auto 0;">
+                    <div class="input-container">
+                        <form id="welcome-query-form" class="query-form">
+                            <textarea 
+                                id="welcome-query-input" 
+                                rows="1" 
+                                placeholder="Ask a question against your indexed documents..."
+                                required
+                            ></textarea>
+                            <div class="query-controls">
+                                <label class="checkbox-label" title="Show vector, BM25, and reranker scoring traces">
+                                    <input type="checkbox" id="welcome-debug-toggle">
+                                    <span class="checkbox-text"><i class="fa-solid fa-bug"></i> Trace Logs</span>
+                                </label>
+                                <button type="submit" class="btn-send" id="welcome-btn-submit" title="Send question">
+                                    <i class="fa-solid fa-arrow-right-long"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
 
             <!-- CHAT VIEWPORT -->
@@ -100,8 +123,8 @@
                 <div class="chat-history" id="chat-history"></div>
             </div>
 
-            <!-- INPUT BLOCK -->
-            <div class="input-panel">
+            <!-- INPUT BLOCK (Bottom State - hidden initially) -->
+            <div class="input-panel hidden" id="bottom-input-panel">
                 <div class="input-container">
                     <form id="query-form" class="query-form">
                         <textarea 

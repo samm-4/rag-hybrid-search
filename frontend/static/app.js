@@ -25,6 +25,14 @@ const workspaceHero = document.getElementById('workspace-hero');
 const chatViewport = document.getElementById('chat-viewport');
 const mainContent = document.getElementById('main-content');
 const chatHistory = document.getElementById('chat-history');
+
+// Welcome state form bindings
+const welcomeQueryForm = document.getElementById('welcome-query-form');
+const welcomeQueryInput = document.getElementById('welcome-query-input');
+const welcomeDebugToggle = document.getElementById('welcome-debug-toggle');
+
+// Bottom chat state form bindings
+const bottomInputPanel = document.getElementById('bottom-input-panel');
 const queryForm = document.getElementById('query-form');
 const queryInput = document.getElementById('query-input');
 const debugToggle = document.getElementById('debug-toggle');
@@ -39,17 +47,31 @@ const citationPageNumber = document.getElementById('citation-page-number');
 const citationIdTag = document.getElementById('citation-id-tag');
 const btnCloseOverlay = document.getElementById('btn-close-overlay');
 
-// Auto-resize textarea as user types
+// Auto-resize bottom textarea as user types
 queryInput.addEventListener('input', () => {
     queryInput.style.height = 'auto';
     queryInput.style.height = (queryInput.scrollHeight) + 'px';
 });
 
-// Avoid enter causing newline unless shift key is pressed
+// Avoid enter causing newline unless shift key is pressed in bottom textarea
 queryInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         queryForm.requestSubmit();
+    }
+});
+
+// Auto-resize welcome textarea as user types
+welcomeQueryInput.addEventListener('input', () => {
+    welcomeQueryInput.style.height = 'auto';
+    welcomeQueryInput.style.height = (welcomeQueryInput.scrollHeight) + 'px';
+});
+
+// Avoid enter causing newline unless shift key is pressed in welcome textarea
+welcomeQueryInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        welcomeQueryForm.requestSubmit();
     }
 });
 
@@ -285,27 +307,23 @@ async function uploadFiles(files) {
 document.querySelectorAll('.suggestion-chip').forEach(card => {
     card.addEventListener('click', () => {
         const query = card.getAttribute('data-query');
-        queryInput.value = query;
-        queryInput.style.height = 'auto';
-        queryInput.style.height = (queryInput.scrollHeight) + 'px';
-        queryForm.requestSubmit();
+        
+        if (!workspaceHero.classList.contains('hidden')) {
+            welcomeQueryInput.value = query;
+            welcomeQueryInput.style.height = 'auto';
+            welcomeQueryInput.style.height = (welcomeQueryInput.scrollHeight) + 'px';
+            welcomeQueryForm.requestSubmit();
+        } else {
+            queryInput.value = query;
+            queryInput.style.height = 'auto';
+            queryInput.style.height = (queryInput.scrollHeight) + 'px';
+            queryForm.requestSubmit();
+        }
     });
 });
 
-queryForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const query = queryInput.value.trim();
-    if (!query || !isBackendOnline) return;
-
-    // Reset input
-    queryInput.value = '';
-    queryInput.style.height = 'auto';
-
-    // Hide hero, show chat
-    mainContent.classList.remove('welcome-mode');
-    workspaceHero.classList.add('hidden');
-    chatViewport.classList.remove('hidden');
-
+// Shared Query Ingestion & Fetch Logic
+async function handleQuerySubmission(query, includeDebug) {
     // Add user bubble
     appendMessage('user', query);
 
@@ -319,7 +337,7 @@ queryForm.addEventListener('submit', async (e) => {
     try {
         const payload = {
             question: query,
-            include_debug: debugToggle.checked,
+            include_debug: includeDebug,
             top_k: 4,
             candidate_k: 15
         };
@@ -355,6 +373,40 @@ queryForm.addEventListener('submit', async (e) => {
 
     // Scroll to bottom
     chatViewport.scrollTo({ top: chatViewport.scrollHeight, behavior: 'smooth' });
+}
+
+// Welcome Screen Form Submit
+welcomeQueryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = welcomeQueryInput.value.trim();
+    if (!query || !isBackendOnline) return;
+
+    // Reset input
+    welcomeQueryInput.value = '';
+    welcomeQueryInput.style.height = 'auto';
+
+    // Transition Layout: Hide welcome, show chat panel & bottom input panel
+    mainContent.classList.remove('welcome-mode');
+    workspaceHero.classList.add('hidden');
+    chatViewport.classList.remove('hidden');
+    bottomInputPanel.classList.remove('hidden');
+
+    // Run query
+    await handleQuerySubmission(query, welcomeDebugToggle.checked);
+});
+
+// Bottom Screen Form Submit
+queryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = queryInput.value.trim();
+    if (!query || !isBackendOnline) return;
+
+    // Reset input
+    queryInput.value = '';
+    queryInput.style.height = 'auto';
+
+    // Run query
+    await handleQuerySubmission(query, debugToggle.checked);
 });
 
 function appendMessage(sender, text) {
