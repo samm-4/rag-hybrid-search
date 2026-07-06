@@ -26,12 +26,8 @@ const chatViewport = document.getElementById('chat-viewport');
 const mainContent = document.getElementById('main-content');
 const chatHistory = document.getElementById('chat-history');
 
-// Welcome state form bindings
-const welcomeQueryForm = document.getElementById('welcome-query-form');
-const welcomeQueryInput = document.getElementById('welcome-query-input');
-const welcomeDebugToggle = document.getElementById('welcome-debug-toggle');
-
 // Bottom chat state form bindings
+const queryInputContainer = document.getElementById('query-input-container');
 const bottomInputPanel = document.getElementById('bottom-input-panel');
 const queryForm = document.getElementById('query-form');
 const queryInput = document.getElementById('query-input');
@@ -58,20 +54,6 @@ queryInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
         e.preventDefault();
         queryForm.requestSubmit();
-    }
-});
-
-// Auto-resize welcome textarea as user types
-welcomeQueryInput.addEventListener('input', () => {
-    welcomeQueryInput.style.height = 'auto';
-    welcomeQueryInput.style.height = (welcomeQueryInput.scrollHeight) + 'px';
-});
-
-// Avoid enter causing newline unless shift key is pressed in welcome textarea
-welcomeQueryInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        welcomeQueryForm.requestSubmit();
     }
 });
 
@@ -307,23 +289,37 @@ async function uploadFiles(files) {
 document.querySelectorAll('.suggestion-chip').forEach(card => {
     card.addEventListener('click', () => {
         const query = card.getAttribute('data-query');
-        
-        if (!workspaceHero.classList.contains('hidden')) {
-            welcomeQueryInput.value = query;
-            welcomeQueryInput.style.height = 'auto';
-            welcomeQueryInput.style.height = (welcomeQueryInput.scrollHeight) + 'px';
-            welcomeQueryForm.requestSubmit();
-        } else {
-            queryInput.value = query;
-            queryInput.style.height = 'auto';
-            queryInput.style.height = (queryInput.scrollHeight) + 'px';
-            queryForm.requestSubmit();
-        }
+        queryInput.value = query;
+        queryInput.style.height = 'auto';
+        queryInput.style.height = (queryInput.scrollHeight) + 'px';
+        queryForm.requestSubmit();
     });
 });
 
-// Shared Query Ingestion & Fetch Logic
-async function handleQuerySubmission(query, includeDebug) {
+// Single Query Submission handler
+queryForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = queryInput.value.trim();
+    if (!query || !isBackendOnline) return;
+
+    // Reset input
+    queryInput.value = '';
+    queryInput.style.height = 'auto';
+
+    // Transition Layout: Move the input box to the bottom only on the FIRST query submission
+    if (mainContent.classList.contains('welcome-mode')) {
+        mainContent.classList.remove('welcome-mode');
+        workspaceHero.classList.add('hidden');
+        chatViewport.classList.remove('hidden');
+        bottomInputPanel.classList.remove('hidden');
+        
+        // Move the single query-input-container from center to the bottom panel
+        bottomInputPanel.appendChild(queryInputContainer);
+        
+        // Focus the query textarea again
+        setTimeout(() => queryInput.focus(), 50);
+    }
+
     // Add user bubble
     appendMessage('user', query);
 
@@ -337,7 +333,7 @@ async function handleQuerySubmission(query, includeDebug) {
     try {
         const payload = {
             question: query,
-            include_debug: includeDebug,
+            include_debug: debugToggle.checked,
             top_k: 4,
             candidate_k: 15
         };
@@ -373,40 +369,6 @@ async function handleQuerySubmission(query, includeDebug) {
 
     // Scroll to bottom
     chatViewport.scrollTo({ top: chatViewport.scrollHeight, behavior: 'smooth' });
-}
-
-// Welcome Screen Form Submit
-welcomeQueryForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const query = welcomeQueryInput.value.trim();
-    if (!query || !isBackendOnline) return;
-
-    // Reset input
-    welcomeQueryInput.value = '';
-    welcomeQueryInput.style.height = 'auto';
-
-    // Transition Layout: Hide welcome, show chat panel & bottom input panel
-    mainContent.classList.remove('welcome-mode');
-    workspaceHero.classList.add('hidden');
-    chatViewport.classList.remove('hidden');
-    bottomInputPanel.classList.remove('hidden');
-
-    // Run query
-    await handleQuerySubmission(query, welcomeDebugToggle.checked);
-});
-
-// Bottom Screen Form Submit
-queryForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const query = queryInput.value.trim();
-    if (!query || !isBackendOnline) return;
-
-    // Reset input
-    queryInput.value = '';
-    queryInput.style.height = 'auto';
-
-    // Run query
-    await handleQuerySubmission(query, debugToggle.checked);
 });
 
 function appendMessage(sender, text) {
