@@ -23,6 +23,7 @@ const uploadProgressList = document.getElementById('upload-progress-list');
 const documentList = document.getElementById('document-list');
 const workspaceHero = document.getElementById('workspace-hero');
 const chatViewport = document.getElementById('chat-viewport');
+const mainContent = document.getElementById('main-content');
 const chatHistory = document.getElementById('chat-history');
 const queryForm = document.getElementById('query-form');
 const queryInput = document.getElementById('query-input');
@@ -301,6 +302,7 @@ queryForm.addEventListener('submit', async (e) => {
     queryInput.style.height = 'auto';
 
     // Hide hero, show chat
+    mainContent.classList.remove('welcome-mode');
     workspaceHero.classList.add('hidden');
     chatViewport.classList.remove('hidden');
 
