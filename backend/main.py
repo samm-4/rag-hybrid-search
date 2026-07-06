@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 
 from config import DEFAULT_CANDIDATE_K, DEFAULT_TOP_K, MAX_CONTEXT_CHUNKS
 from generation.generator import Generator
@@ -167,6 +168,16 @@ class RAGEngine:
 # ── FastAPI app ───────────────────────────────────────────────────────────────
 
 app    = FastAPI(title="Production RAG Pipeline")
+
+# Enable CORS for local development
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 engine = RAGEngine()
 
 
@@ -177,6 +188,23 @@ def health():
         "status"        : "ok",
         "indexed_chunks": engine.lexical.total_chunks,
     }
+
+
+@app.get("/api/documents")
+def get_documents():
+    """
+    Get the list of unique document source names currently indexed.
+    """
+    try:
+        sources = set()
+        for chunk in engine.lexical.chunk_store.values():
+            if hasattr(chunk, "source_name") and chunk.source_name:
+                sources.add(chunk.source_name)
+            elif isinstance(chunk, dict) and chunk.get("source_name"):
+                sources.add(chunk["source_name"])
+        return {"documents": sorted(list(sources))}
+    except Exception as e:
+        raise HTTPException(500, f"Error listing documents: {e}")
 
 
 @app.post("/ingest")
