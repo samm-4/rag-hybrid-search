@@ -417,7 +417,7 @@ body {
 
 /* Suggestions Section */
 .suggestions-container {
-    margin-top: 1.5rem;
+    width: 100%;
 }
 
 .suggestions-label {
@@ -427,13 +427,15 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.8px;
     display: block;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    text-align: center;
 }
 
 .suggestions-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: center;
 }
 
 .suggestion-chip {
